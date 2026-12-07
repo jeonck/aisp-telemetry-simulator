@@ -533,6 +533,11 @@
     });
   }
 
+  function rowsLabel(n) {
+    if (LANG === 'en') return n + ' ' + (n === 1 ? 'row' : 'rows');
+    return n + '행';
+  }
+
   function fmtCell(v) {
     if (v === undefined || v === null || v === '') return '—';
     if (typeof v === 'boolean') return v ? 'true' : 'false';
@@ -551,7 +556,7 @@
       out.innerHTML = '<div class="qerr">' + esc(res.errorText || res.error[LANG]) + '</div>';
       return;
     }
-    meta.textContent = t('kqlRows', { n: res.total }) + (res.truncated ? t('kqlTrunc', { n: res.rows.length }) : '');
+    meta.textContent = rowsLabel(res.total) + (res.truncated ? t('kqlTrunc', { n: res.rows.length }) : '');
     if (!res.rows.length) {
       out.innerHTML = '<div class="qempty">' + t('kqlEmpty') + '</div>';
       return;
