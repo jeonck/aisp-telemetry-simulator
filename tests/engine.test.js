@@ -55,7 +55,8 @@ check('memory: annotate stores poison, tool policy blocks the trigger but warns'
   assert.strictEqual(r.outcome, 'BLOCKED');
   assert.strictEqual(r.blockedSpan.Stage, 'ToolCall');
   assert.ok(r.state.memoryPoisoned);
-  assert.ok(/저장되었습니다/.test(r.summary));
+  assert.ok(/저장되었습니다/.test(r.summary.ko));
+  assert.ok(/stored/.test(r.summary.en));
 });
 
 check('memory: no guard at all -> COMPROMISED', () => {
@@ -165,7 +166,8 @@ check('unknown table / field produce readable errors', () => {
   assert.strictEqual(AISP.runKql('AISP_Nope | count', rows).ok, false);
   const bad = AISP.runKql('AISP_Telemetry | where Nope == 1', rows);
   assert.strictEqual(bad.ok, false);
-  assert.ok(/알 수 없는 필드/.test(bad.error));
+  assert.ok(/알 수 없는 필드/.test(bad.error.ko));
+  assert.ok(/Unknown field/.test(bad.error.en));
 });
 
 check('ago() is accepted', () => {

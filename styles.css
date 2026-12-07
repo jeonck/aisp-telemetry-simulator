@@ -54,6 +54,10 @@ button{font-family:inherit;color:inherit}
 }
 .ghostbtn:hover{color:var(--ink);border-color:#33405c;text-decoration:none}
 .ghostbtn.accent{border-color:rgba(91,140,255,.4);color:#cdd9ff;background:var(--accent-soft)}
+.lang{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);background:var(--panel-3);border-radius:9px}
+.lang button{border:0;background:transparent;color:var(--faint);font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:4px 9px;border-radius:6px;cursor:pointer}
+.lang button:hover{color:var(--muted)}
+.lang button.on{background:var(--accent-soft);color:#cdd9ff;box-shadow:inset 0 0 0 1px rgba(91,140,255,.4)}
 
 .shell{max-width:1500px;margin:0 auto;padding:20px 22px 70px}
 .layout{display:grid;grid-template-columns:352px minmax(0,1fr);gap:18px;align-items:start}
@@ -263,6 +267,7 @@ footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line-soft);fo
   .topbar{padding:10px 14px;gap:8px}
   .brand .sub{display:none}
   .brand h1{font-size:13.5px}
+  .topbar .ghostbtn[data-i18n="resetPolicies"]{display:none}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .verdict{flex-direction:row}
   .vicon{width:44px;height:44px;font-size:19px;border-radius:11px}

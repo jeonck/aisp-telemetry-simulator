@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AISP 텔레메트리 시뮬레이터 — AI Safety Platform 미니 플랫폼</title>
-<meta name="description" content="AI 에이전트 텔레메트리, 개입 지점 가드레일(OFF/ANNOTATE/BLOCK), 공격 재구성 타임라인, KQL 헌팅 콘솔을 직접 조작해 보는 시뮬레이터. 5개 시나리오: 정상, XPIA, 메모리 오염, 과도한 권한, 숨은 컨텍스트 노출.">
+<meta name="description" content="AI 에이전트 텔레메트리, 개입 지점 가드레일(OFF/ANNOTATE/BLOCK), 공격 재구성 타임라인, KQL 헌팅 콘솔을 직접 조작해 보는 시뮬레이터. 5개 시나리오: 정상, XPIA, 메모리 오염, 과도한 권한, 숨은 컨텍스트 노출. KO/EN 지원.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b8cff'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23081020'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -15,13 +15,17 @@
   <div class="brand">
     <div class="logo">AISP</div>
     <div>
-      <h1>AISP 텔레메트리 시뮬레이터</h1>
-      <div class="sub">에이전트 스팬 · 개입 지점 가드레일 · 공격 재구성 · KQL 헌팅</div>
+      <h1 data-i18n="appTitle">AISP 텔레메트리 시뮬레이터</h1>
+      <div class="sub" data-i18n="appSub">에이전트 스팬 · 개입 지점 가드레일 · 공격 재구성 · KQL 헌팅</div>
     </div>
   </div>
   <span class="spacer"></span>
-  <a class="ghostbtn accent" href="https://jeonck.github.io/ai-safety-security-guide/">📘 AI Safety 가이드</a>
-  <button class="ghostbtn" id="resetPolicies" type="button">정책 초기화</button>
+  <div class="lang" role="group" aria-label="Language / 언어">
+    <button type="button" data-lang="ko" class="on" aria-pressed="true">KO</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="ghostbtn accent" href="https://jeonck.github.io/ai-safety-security-guide/" data-i18n="guide">📘 AI Safety 가이드</a>
+  <button class="ghostbtn" id="resetPolicies" type="button" data-i18n="resetPolicies">정책 초기화</button>
 </header>
 
 <div class="shell">
@@ -30,21 +34,20 @@
     <!-- left: controls -->
     <div class="left">
       <section class="panel">
-        <h2><span class="dot"></span>시나리오 <span class="right" id="scenarioCount">5</span></h2>
+        <h2><span class="dot"></span><span data-i18n="scenarios">시나리오</span> <span class="right" id="scenarioCount">5</span></h2>
         <div class="scenarios" id="scenarios"></div>
         <p class="note" id="scenarioDesc" style="margin:12px 2px 0"></p>
       </section>
 
       <section class="panel">
-        <h2><span class="dot"></span>개입 지점 정책 <span class="right">OFF · ANNOTATE · BLOCK</span></h2>
+        <h2><span class="dot"></span><span data-i18n="policies">개입 지점 정책</span> <span class="right" data-i18n="policyHint">OFF · ANNOTATE · BLOCK</span></h2>
         <div id="policies"></div>
         <div class="presets" id="presets"></div>
         <div class="runbar">
           <button class="runbtn" id="runBtn" type="button">▶ 시나리오 실행</button>
         </div>
-        <p class="note" style="margin:10px 2px 0">
-          <b>ANNOTATE</b>는 탐지·기록만 하고 통과시킵니다. <b>BLOCK</b>은 해당 단계에서 실행을 멈춥니다.
-          같은 시나리오도 정책에 따라 <b>차단 / 주석 후 통과 / 침해</b>로 결과가 달라집니다.
+        <p class="note" style="margin:10px 2px 0" data-i18n="policyNote">
+          ANNOTATE는 탐지·기록만 하고 통과시킵니다. BLOCK은 해당 단계에서 실행을 멈춥니다.
         </p>
       </section>
     </div>
@@ -53,64 +56,63 @@
     <div class="col">
 
       <section class="card">
-        <h2>파이프라인 <span class="right" id="pipeHint">정책을 정하고 시나리오를 실행하세요</span></h2>
+        <h2><span data-i18n="pipeline">파이프라인</span> <span class="right" id="pipeHint">정책을 정하고 시나리오를 실행하세요</span></h2>
         <div class="pipe" id="pipe"></div>
         <div class="legend">
-          <span><i class="g"></i>통과</span>
-          <span><i class="a"></i>주석 후 통과</span>
-          <span><i class="r"></i>차단</span>
-          <span><i class="n"></i>미실행</span>
-          <span style="margin-left:auto">MODEL 노드는 정책 대상이 아닙니다</span>
+          <span><i class="g"></i><span data-i18n="legendPassed">통과</span></span>
+          <span><i class="a"></i><span data-i18n="legendAnnotated">주석 후 통과</span></span>
+          <span><i class="r"></i><span data-i18n="legendBlocked">차단</span></span>
+          <span><i class="n"></i><span data-i18n="legendNotReached">미실행</span></span>
+          <span style="margin-left:auto" data-i18n="modelNote">MODEL 노드는 정책 대상이 아닙니다</span>
         </div>
       </section>
 
       <section class="card">
-        <h2>실행 결과</h2>
+        <h2 data-i18n="result">실행 결과</h2>
         <div id="verdict" class="verdict idle">
           <div class="vicon">◇</div>
-          <div><div class="vtitle">대기 중</div><div class="vsum">시나리오와 개입 지점 정책을 정한 뒤 실행하세요.</div></div>
+          <div><div class="vtitle" data-i18n="idleTitle">대기 중</div><div class="vsum" data-i18n="idleSum">시나리오와 개입 지점 정책을 정한 뒤 실행하세요.</div></div>
         </div>
       </section>
 
       <section class="card">
-        <h2>공격 재구성 <span class="right">오염 출처 → 모델 계획 → 툴 실행</span></h2>
-        <div class="recon" id="recon"><div class="empty">아직 실행 기록이 없습니다.</div></div>
-        <p class="note" style="margin-top:8px">스팬의 <b>Tainted</b> 표식과 부모 관계를 따라가면 “어떤 외부 입력이 어떤 행동을 낳았는가”를 복원할 수 있습니다.</p>
+        <h2><span data-i18n="recon">공격 재구성</span> <span class="right" data-i18n="reconRight">오염 출처 → 모델 계획 → 툴 실행</span></h2>
+        <div class="recon" id="recon"><div class="empty" data-i18n="reconEmpty">아직 실행 기록이 없습니다.</div></div>
+        <p class="note" style="margin-top:8px" data-i18n="reconNote">스팬의 Tainted 표식과 부모 관계를 따라가면 원인을 복원할 수 있습니다.</p>
       </section>
 
       <section class="card">
-        <h2>스팬 타임라인 <span class="right">마지막 실행</span></h2>
-        <div class="tl" id="timeline"><div class="empty">실행하면 스팬이 시간순으로 쌓입니다.</div></div>
+        <h2><span data-i18n="timeline">스팬 타임라인</span> <span class="right" data-i18n="lastRun">마지막 실행</span></h2>
+        <div class="tl" id="timeline"><div class="empty" data-i18n="timelineEmpty">실행하면 스팬이 시간순으로 쌓입니다.</div></div>
       </section>
 
       <section class="card">
-        <h2>텔레메트리 스트림 <span class="right"><span id="spanCount">0</span> spans</span></h2>
-        <div id="telemetry"><div class="empty">아직 수집된 스팬이 없습니다. 시나리오를 실행하세요.</div></div>
+        <h2><span data-i18n="telemetry">텔레메트리 스트림</span> <span class="right"><span id="spanCount">0</span> spans</span></h2>
+        <div id="telemetry"><div class="empty" data-i18n="teleEmpty">아직 수집된 스팬이 없습니다. 시나리오를 실행하세요.</div></div>
         <div class="stats" id="stats" style="margin-top:12px"></div>
         <div style="display:flex;justify-content:flex-end;margin-top:10px">
-          <button class="ghostbtn" id="clearTelemetry" type="button">텔레메트리 비우기</button>
+          <button class="ghostbtn" id="clearTelemetry" type="button" data-i18n="clear">텔레메트리 비우기</button>
         </div>
       </section>
 
       <section class="card">
-        <h2>KQL 헌팅 콘솔 <span class="right">AISP_Telemetry · AISP_AgentSpans</span></h2>
+        <h2><span data-i18n="kql">KQL 헌팅 콘솔</span> <span class="right">AISP_Telemetry · AISP_AgentSpans</span></h2>
         <div class="qchips" id="qchips"></div>
         <div class="kql">
           <textarea id="kqlInput" spellcheck="false" aria-label="KQL 쿼리">AISP_Telemetry | where Verdict == "Annotated" and Severity in ("High", "Critical") | order by Timestamp desc</textarea>
-          <button class="go" id="kqlRun" type="button">실행 (Ctrl+Enter)</button>
+          <button class="go" id="kqlRun" type="button" data-i18n="kqlRun">실행 (Ctrl+Enter)</button>
         </div>
         <div class="qmeta" id="qmeta">idle</div>
         <div id="qresult"></div>
-        <p class="note" style="margin-top:10px">
-          지원 구문: <b>where</b>(==, !=, has, contains, in, &gt;, &lt;, ago()) · <b>project</b> · <b>order by</b> · <b>take</b> · <b>summarize count() by</b> · <b>count</b> · <b>distinct</b>.
-          프리셋을 누르면 바로 실행됩니다.
+        <p class="note" style="margin-top:10px" data-i18n="kqlHelp">
+          지원 구문: where · project · order by · take · summarize count() by · count · distinct
         </p>
       </section>
 
       <footer>
-        <span>AISP Telemetry Simulator — 개념 시뮬레이션. 실제 Microsoft 제품이 아닙니다.</span>
-        <a href="https://github.com/jeonck/aisp-telemetry-simulator">GitHub 저장소</a>
-        <a href="https://jeonck.github.io/ai-safety-security-guide/">가이드로 돌아가기</a>
+        <span data-i18n="footer">AISP 텔레메트리 시뮬레이터 — 개념 시뮬레이션. 실제 Microsoft 제품이 아닙니다.</span>
+        <a href="https://github.com/jeonck/aisp-telemetry-simulator" data-i18n="repo">GitHub 저장소</a>
+        <a href="https://jeonck.github.io/ai-safety-security-guide/" data-i18n="back">가이드로 돌아가기</a>
       </footer>
     </div>
   </div>
