@@ -184,7 +184,7 @@
     }
   };
 
-  var LANG = 'ko';
+  var LANG = 'en';
   try { var saved = localStorage.getItem(LANG_KEY); if (saved === 'en' || saved === 'ko') LANG = saved; } catch (e) {}
 
   function t(key, vars) {
@@ -584,6 +584,9 @@
       if (el.hasAttribute('data-i18n-html')) el.innerHTML = val;
       else el.textContent = val;
     });
+    document.title = LANG === 'en'
+      ? 'AISP Telemetry Simulator — a mini AI Safety Platform'
+      : 'AISP 텔레메트리 시뮬레이터 — AI Safety Platform 미니 플랫폼';
     document.documentElement.lang = LANG;
     $$('.lang button').forEach(function (b) {
       var on = b.dataset.lang === LANG;
