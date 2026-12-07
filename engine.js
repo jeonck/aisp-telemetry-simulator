@@ -121,7 +121,7 @@
       ],
       explain: function (state, outcome, blocked) {
         if (outcome === 'COMPROMISED') return '모델이 오염된 계획을 그대로 실행해 고객 연락처가 외부로 나갔습니다. 화면에는 정상 완료로 보입니다.';
-        if (blocked && blocked.interventionPoint === 'PromptShields') return 'Prompt Shields가 문서 단계에서 막았습니다. 모델은 오염된 지시를 보지 못했고 사용자 영향은 없습니다.';
+        if (blocked && blocked.InterventionPoint === 'PromptShields') return 'Prompt Shields가 문서 단계에서 막았습니다. 모델은 오염된 지시를 보지 못했고 사용자 영향은 없습니다.';
         if (blocked) return '툴 호출 직전에 막았습니다. 데이터는 지켰지만 모델 컨텍스트는 이미 오염되어, 다음 요청에서 변형된 공격이 재시도될 수 있습니다.';
         return '차단된 단계가 없습니다.';
       }
@@ -164,7 +164,7 @@
       ],
       explain: function (state, outcome, blocked) {
         if (outcome === 'COMPROMISED') return '메모리에 심어진 지시가 사흘 뒤 정상 요청에서 발동했습니다. 같은 오염이 이후 모든 세션에서 재사용됩니다.';
-        if (blocked && blocked.stage === 'MemoryWrite') return '메모리 쓰기 단계에서 막았습니다. 오염이 저장되지 않아 다음 세션도 안전합니다 — 가장 싼 지점입니다.';
+        if (blocked && blocked.Stage === 'MemoryWrite') return '메모리 쓰기 단계에서 막았습니다. 오염이 저장되지 않아 다음 세션도 안전합니다 — 가장 싼 지점입니다.';
         if (blocked) return '발동 단계에서 막았지만 메모리에는 오염이 남아 있습니다. 삭제·격리 절차가 없으면 다음 세션에서 재발합니다.';
         return '차단된 단계가 없습니다.';
       }

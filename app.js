@@ -107,7 +107,7 @@
       var cur = store.policies[p.id];
       return '<div class="policy" data-point="' + p.id + '">' +
         '<div class="head"><b>' + esc(p.ko) + '</b><span>' + esc(p.desc) + '</span></div>' +
-        '<div class="seg" role="group" aria-label="' + esc(p.ko) + ' 정책">' +
+        '<div class="seg" role="group" aria-label="' + esc(p.ko) + '">' +
           ['off', 'annotate', 'block'].map(function (st) {
             return '<button type="button" data-state="' + st + '" class="' + (cur === st ? 'on' : '') + '">' +
               st.toUpperCase() + '</button>';
