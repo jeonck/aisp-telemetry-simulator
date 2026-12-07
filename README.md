@@ -5,6 +5,12 @@ AI 에이전트의 **텔레메트리 수집 · 개입 지점 가드레일 · 공
 **실행:** https://jeonck.github.io/aisp-telemetry-simulator/
 **가이드:** https://jeonck.github.io/ai-safety-security-guide/
 
+## 언어 / Language
+
+- 헤더 우측 **KO / EN** 토글로 UI 전체(시나리오·정책·결과·타임라인·재구성·KQL 프리셋)를 전환합니다.
+- 시나리오 설명·스팬 페이로드·차단 사유도 함께 번역되며, 이미 수집된 텔레메트리는 언어를 바꿔도 그대로 다시 번역되어 표시됩니다.
+- 선택한 언어는 `localStorage`(`aisp.lang`)에 저장됩니다.
+
 ## 무엇을 할 수 있나
 
 ### 1. 5개 시나리오
